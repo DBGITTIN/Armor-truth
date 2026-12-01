@@ -1,0 +1,1512 @@
+{
+  "canvas": {
+    "width": 864,
+    "height": 1152,
+    "anchor": [
+      0,
+      0
+    ],
+    "note": "All layers are full-canvas transparent PNGs. Stack with identity transform at (0,0)."
+  },
+  "draw_order": [
+    "cloak-back",
+    "body",
+    "cloak-front",
+    "sabatons",
+    "helmet"
+  ],
+  "draw_order_notes": "When the Helmet of Salvation is unequipped, skip hair_hide and helmet (hair shows). When it is equipped, punch body pixels under hair_hide, then draw helmet. When Feet Shod is unequipped, skip sabatons. Cloak style is Cape or Hooded (hood down); color is one of the six below. The combined cloak file is for preview only \u2014 it would cover the body if drawn as a single layer. Use back, then body, then front.",
+  "hair_hide": {
+    "usage": "When the helmet is equipped, set body alpha to 0 where hair_hide is opaque, then draw the helmet. This tucks crown hair under the skull. Braids and hair below the jaw that sit outside the helmet stay visible."
+  },
+  "cloak_styles": [
+    "cape",
+    "hooded"
+  ],
+  "cloak_colors": [
+    "royal-blue",
+    "crimson",
+    "forest-green",
+    "deep-purple",
+    "charcoal",
+    "burgundy"
+  ],
+  "tint_recipe": {
+    "method": "HSV hue-rotate from each layer's median cape hue; charcoal desaturates and darkens",
+    "opencv_hue_range": "0-179",
+    "colors": {
+      "royal-blue": {
+        "target_h": null,
+        "sat_mul": 1.0,
+        "val_mul": 1.0,
+        "note": "identity; source paintings are royal blue"
+      },
+      "crimson": {
+        "target_h": 2,
+        "sat_mul": 1.05,
+        "val_mul": 0.95
+      },
+      "forest-green": {
+        "target_h": 62,
+        "sat_mul": 1.0,
+        "val_mul": 0.92
+      },
+      "deep-purple": {
+        "target_h": 140,
+        "sat_mul": 1.0,
+        "val_mul": 0.9
+      },
+      "charcoal": {
+        "target_h": 110,
+        "sat_mul": 0.12,
+        "val_mul": 0.42
+      },
+      "burgundy": {
+        "target_h": 4,
+        "sat_mul": 0.9,
+        "val_mul": 0.72
+      }
+    },
+    "note": "Six colors are pre-rendered so the game does not need to implement HSV. Recolor only cloak layers; never tint the body, shield, or steel."
+  },
+  "presets": [
+    {
+      "id": "male-01",
+      "gender": "male",
+      "source_preset": "presets/male-01-verylight-red.png",
+      "body": "bodies/male-01.png",
+      "cape": {
+        "royal-blue": {
+          "front": "cloaks/cape/royal-blue/male-01-front.png",
+          "back": "cloaks/cape/royal-blue/male-01-back.png",
+          "combined": "cloaks/cape/royal-blue/male-01.png"
+        },
+        "crimson": {
+          "front": "cloaks/cape/crimson/male-01-front.png",
+          "back": "cloaks/cape/crimson/male-01-back.png",
+          "combined": "cloaks/cape/crimson/male-01.png"
+        },
+        "forest-green": {
+          "front": "cloaks/cape/forest-green/male-01-front.png",
+          "back": "cloaks/cape/forest-green/male-01-back.png",
+          "combined": "cloaks/cape/forest-green/male-01.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/cape/deep-purple/male-01-front.png",
+          "back": "cloaks/cape/deep-purple/male-01-back.png",
+          "combined": "cloaks/cape/deep-purple/male-01.png"
+        },
+        "charcoal": {
+          "front": "cloaks/cape/charcoal/male-01-front.png",
+          "back": "cloaks/cape/charcoal/male-01-back.png",
+          "combined": "cloaks/cape/charcoal/male-01.png"
+        },
+        "burgundy": {
+          "front": "cloaks/cape/burgundy/male-01-front.png",
+          "back": "cloaks/cape/burgundy/male-01-back.png",
+          "combined": "cloaks/cape/burgundy/male-01.png"
+        }
+      },
+      "hooded": {
+        "royal-blue": {
+          "front": "cloaks/hooded/royal-blue/male-01-front.png",
+          "back": "cloaks/hooded/royal-blue/male-01-back.png",
+          "combined": "cloaks/hooded/royal-blue/male-01.png"
+        },
+        "crimson": {
+          "front": "cloaks/hooded/crimson/male-01-front.png",
+          "back": "cloaks/hooded/crimson/male-01-back.png",
+          "combined": "cloaks/hooded/crimson/male-01.png"
+        },
+        "forest-green": {
+          "front": "cloaks/hooded/forest-green/male-01-front.png",
+          "back": "cloaks/hooded/forest-green/male-01-back.png",
+          "combined": "cloaks/hooded/forest-green/male-01.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/hooded/deep-purple/male-01-front.png",
+          "back": "cloaks/hooded/deep-purple/male-01-back.png",
+          "combined": "cloaks/hooded/deep-purple/male-01.png"
+        },
+        "charcoal": {
+          "front": "cloaks/hooded/charcoal/male-01-front.png",
+          "back": "cloaks/hooded/charcoal/male-01-back.png",
+          "combined": "cloaks/hooded/charcoal/male-01.png"
+        },
+        "burgundy": {
+          "front": "cloaks/hooded/burgundy/male-01-front.png",
+          "back": "cloaks/hooded/burgundy/male-01-back.png",
+          "combined": "cloaks/hooded/burgundy/male-01.png"
+        }
+      },
+      "helmet": "helmets/male-01.png",
+      "hair_hide": "masks/hair-hide/male-01.png",
+      "sabatons": "sabatons/male-01.png",
+      "cape_mask": "masks/cape/male-01.png",
+      "placement": {
+        "gender": "male",
+        "top": 9,
+        "cx": 439.0,
+        "width": 122.5,
+        "helmet_dxdy": [
+          1,
+          2
+        ],
+        "helmet_scale": 1.012,
+        "sab_shifts": [
+          [
+            17,
+            3
+          ],
+          [
+            14,
+            9
+          ]
+        ],
+        "hood_dxdy": [
+          -1,
+          3
+        ],
+        "helm_px": 12363,
+        "sab_px": 8726,
+        "hide_px": 6352
+      }
+    },
+    {
+      "id": "male-02",
+      "gender": "male",
+      "source_preset": "presets/male-02-light-chestnut.png",
+      "body": "bodies/male-02.png",
+      "cape": {
+        "royal-blue": {
+          "front": "cloaks/cape/royal-blue/male-02-front.png",
+          "back": "cloaks/cape/royal-blue/male-02-back.png",
+          "combined": "cloaks/cape/royal-blue/male-02.png"
+        },
+        "crimson": {
+          "front": "cloaks/cape/crimson/male-02-front.png",
+          "back": "cloaks/cape/crimson/male-02-back.png",
+          "combined": "cloaks/cape/crimson/male-02.png"
+        },
+        "forest-green": {
+          "front": "cloaks/cape/forest-green/male-02-front.png",
+          "back": "cloaks/cape/forest-green/male-02-back.png",
+          "combined": "cloaks/cape/forest-green/male-02.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/cape/deep-purple/male-02-front.png",
+          "back": "cloaks/cape/deep-purple/male-02-back.png",
+          "combined": "cloaks/cape/deep-purple/male-02.png"
+        },
+        "charcoal": {
+          "front": "cloaks/cape/charcoal/male-02-front.png",
+          "back": "cloaks/cape/charcoal/male-02-back.png",
+          "combined": "cloaks/cape/charcoal/male-02.png"
+        },
+        "burgundy": {
+          "front": "cloaks/cape/burgundy/male-02-front.png",
+          "back": "cloaks/cape/burgundy/male-02-back.png",
+          "combined": "cloaks/cape/burgundy/male-02.png"
+        }
+      },
+      "hooded": {
+        "royal-blue": {
+          "front": "cloaks/hooded/royal-blue/male-02-front.png",
+          "back": "cloaks/hooded/royal-blue/male-02-back.png",
+          "combined": "cloaks/hooded/royal-blue/male-02.png"
+        },
+        "crimson": {
+          "front": "cloaks/hooded/crimson/male-02-front.png",
+          "back": "cloaks/hooded/crimson/male-02-back.png",
+          "combined": "cloaks/hooded/crimson/male-02.png"
+        },
+        "forest-green": {
+          "front": "cloaks/hooded/forest-green/male-02-front.png",
+          "back": "cloaks/hooded/forest-green/male-02-back.png",
+          "combined": "cloaks/hooded/forest-green/male-02.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/hooded/deep-purple/male-02-front.png",
+          "back": "cloaks/hooded/deep-purple/male-02-back.png",
+          "combined": "cloaks/hooded/deep-purple/male-02.png"
+        },
+        "charcoal": {
+          "front": "cloaks/hooded/charcoal/male-02-front.png",
+          "back": "cloaks/hooded/charcoal/male-02-back.png",
+          "combined": "cloaks/hooded/charcoal/male-02.png"
+        },
+        "burgundy": {
+          "front": "cloaks/hooded/burgundy/male-02-front.png",
+          "back": "cloaks/hooded/burgundy/male-02-back.png",
+          "combined": "cloaks/hooded/burgundy/male-02.png"
+        }
+      },
+      "helmet": "helmets/male-02.png",
+      "hair_hide": "masks/hair-hide/male-02.png",
+      "sabatons": "sabatons/male-02.png",
+      "cape_mask": "masks/cape/male-02.png",
+      "placement": {
+        "gender": "male",
+        "top": 7,
+        "cx": 440.0,
+        "width": 121.0,
+        "helmet_dxdy": [
+          2,
+          0
+        ],
+        "helmet_scale": 1.0,
+        "sab_shifts": [
+          [
+            18,
+            3
+          ],
+          [
+            13,
+            8
+          ]
+        ],
+        "hood_dxdy": [
+          0,
+          1
+        ],
+        "helm_px": 11119,
+        "sab_px": 8713,
+        "hide_px": 7424
+      }
+    },
+    {
+      "id": "male-03",
+      "gender": "male",
+      "source_preset": "presets/male-03-medium-blonde.png",
+      "body": "bodies/male-03.png",
+      "cape": {
+        "royal-blue": {
+          "front": "cloaks/cape/royal-blue/male-03-front.png",
+          "back": "cloaks/cape/royal-blue/male-03-back.png",
+          "combined": "cloaks/cape/royal-blue/male-03.png"
+        },
+        "crimson": {
+          "front": "cloaks/cape/crimson/male-03-front.png",
+          "back": "cloaks/cape/crimson/male-03-back.png",
+          "combined": "cloaks/cape/crimson/male-03.png"
+        },
+        "forest-green": {
+          "front": "cloaks/cape/forest-green/male-03-front.png",
+          "back": "cloaks/cape/forest-green/male-03-back.png",
+          "combined": "cloaks/cape/forest-green/male-03.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/cape/deep-purple/male-03-front.png",
+          "back": "cloaks/cape/deep-purple/male-03-back.png",
+          "combined": "cloaks/cape/deep-purple/male-03.png"
+        },
+        "charcoal": {
+          "front": "cloaks/cape/charcoal/male-03-front.png",
+          "back": "cloaks/cape/charcoal/male-03-back.png",
+          "combined": "cloaks/cape/charcoal/male-03.png"
+        },
+        "burgundy": {
+          "front": "cloaks/cape/burgundy/male-03-front.png",
+          "back": "cloaks/cape/burgundy/male-03-back.png",
+          "combined": "cloaks/cape/burgundy/male-03.png"
+        }
+      },
+      "hooded": {
+        "royal-blue": {
+          "front": "cloaks/hooded/royal-blue/male-03-front.png",
+          "back": "cloaks/hooded/royal-blue/male-03-back.png",
+          "combined": "cloaks/hooded/royal-blue/male-03.png"
+        },
+        "crimson": {
+          "front": "cloaks/hooded/crimson/male-03-front.png",
+          "back": "cloaks/hooded/crimson/male-03-back.png",
+          "combined": "cloaks/hooded/crimson/male-03.png"
+        },
+        "forest-green": {
+          "front": "cloaks/hooded/forest-green/male-03-front.png",
+          "back": "cloaks/hooded/forest-green/male-03-back.png",
+          "combined": "cloaks/hooded/forest-green/male-03.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/hooded/deep-purple/male-03-front.png",
+          "back": "cloaks/hooded/deep-purple/male-03-back.png",
+          "combined": "cloaks/hooded/deep-purple/male-03.png"
+        },
+        "charcoal": {
+          "front": "cloaks/hooded/charcoal/male-03-front.png",
+          "back": "cloaks/hooded/charcoal/male-03-back.png",
+          "combined": "cloaks/hooded/charcoal/male-03.png"
+        },
+        "burgundy": {
+          "front": "cloaks/hooded/burgundy/male-03-front.png",
+          "back": "cloaks/hooded/burgundy/male-03-back.png",
+          "combined": "cloaks/hooded/burgundy/male-03.png"
+        }
+      },
+      "helmet": "helmets/male-03.png",
+      "hair_hide": "masks/hair-hide/male-03.png",
+      "sabatons": "sabatons/male-03.png",
+      "cape_mask": "masks/cape/male-03.png",
+      "placement": {
+        "gender": "male",
+        "top": 7,
+        "cx": 430.5,
+        "width": 117.0,
+        "helmet_dxdy": [
+          -8,
+          0
+        ],
+        "helmet_scale": 0.97,
+        "sab_shifts": [
+          [
+            15,
+            4
+          ],
+          [
+            8,
+            10
+          ]
+        ],
+        "hood_dxdy": [
+          -10,
+          1
+        ],
+        "helm_px": 11404,
+        "sab_px": 8698,
+        "hide_px": 4316
+      }
+    },
+    {
+      "id": "male-04",
+      "gender": "male",
+      "source_preset": "presets/male-04-olive-darkbrown.png",
+      "body": "bodies/male-04.png",
+      "cape": {
+        "royal-blue": {
+          "front": "cloaks/cape/royal-blue/male-04-front.png",
+          "back": "cloaks/cape/royal-blue/male-04-back.png",
+          "combined": "cloaks/cape/royal-blue/male-04.png"
+        },
+        "crimson": {
+          "front": "cloaks/cape/crimson/male-04-front.png",
+          "back": "cloaks/cape/crimson/male-04-back.png",
+          "combined": "cloaks/cape/crimson/male-04.png"
+        },
+        "forest-green": {
+          "front": "cloaks/cape/forest-green/male-04-front.png",
+          "back": "cloaks/cape/forest-green/male-04-back.png",
+          "combined": "cloaks/cape/forest-green/male-04.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/cape/deep-purple/male-04-front.png",
+          "back": "cloaks/cape/deep-purple/male-04-back.png",
+          "combined": "cloaks/cape/deep-purple/male-04.png"
+        },
+        "charcoal": {
+          "front": "cloaks/cape/charcoal/male-04-front.png",
+          "back": "cloaks/cape/charcoal/male-04-back.png",
+          "combined": "cloaks/cape/charcoal/male-04.png"
+        },
+        "burgundy": {
+          "front": "cloaks/cape/burgundy/male-04-front.png",
+          "back": "cloaks/cape/burgundy/male-04-back.png",
+          "combined": "cloaks/cape/burgundy/male-04.png"
+        }
+      },
+      "hooded": {
+        "royal-blue": {
+          "front": "cloaks/hooded/royal-blue/male-04-front.png",
+          "back": "cloaks/hooded/royal-blue/male-04-back.png",
+          "combined": "cloaks/hooded/royal-blue/male-04.png"
+        },
+        "crimson": {
+          "front": "cloaks/hooded/crimson/male-04-front.png",
+          "back": "cloaks/hooded/crimson/male-04-back.png",
+          "combined": "cloaks/hooded/crimson/male-04.png"
+        },
+        "forest-green": {
+          "front": "cloaks/hooded/forest-green/male-04-front.png",
+          "back": "cloaks/hooded/forest-green/male-04-back.png",
+          "combined": "cloaks/hooded/forest-green/male-04.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/hooded/deep-purple/male-04-front.png",
+          "back": "cloaks/hooded/deep-purple/male-04-back.png",
+          "combined": "cloaks/hooded/deep-purple/male-04.png"
+        },
+        "charcoal": {
+          "front": "cloaks/hooded/charcoal/male-04-front.png",
+          "back": "cloaks/hooded/charcoal/male-04-back.png",
+          "combined": "cloaks/hooded/charcoal/male-04.png"
+        },
+        "burgundy": {
+          "front": "cloaks/hooded/burgundy/male-04-front.png",
+          "back": "cloaks/hooded/burgundy/male-04-back.png",
+          "combined": "cloaks/hooded/burgundy/male-04.png"
+        }
+      },
+      "helmet": "helmets/male-04.png",
+      "hair_hide": "masks/hair-hide/male-04.png",
+      "sabatons": "sabatons/male-04.png",
+      "cape_mask": "masks/cape/male-04.png",
+      "placement": {
+        "gender": "male",
+        "top": 6,
+        "cx": 431.5,
+        "width": 113.0,
+        "helmet_dxdy": [
+          -6,
+          -1
+        ],
+        "helmet_scale": 0.97,
+        "sab_shifts": [
+          [
+            9,
+            3
+          ],
+          [
+            5,
+            9
+          ]
+        ],
+        "hood_dxdy": [
+          -8,
+          0
+        ],
+        "helm_px": 11404,
+        "sab_px": 8719,
+        "hide_px": 6554
+      }
+    },
+    {
+      "id": "male-05",
+      "gender": "male",
+      "source_preset": "presets/male-05-brown-darkbrown.png",
+      "body": "bodies/male-05.png",
+      "cape": {
+        "royal-blue": {
+          "front": "cloaks/cape/royal-blue/male-05-front.png",
+          "back": "cloaks/cape/royal-blue/male-05-back.png",
+          "combined": "cloaks/cape/royal-blue/male-05.png"
+        },
+        "crimson": {
+          "front": "cloaks/cape/crimson/male-05-front.png",
+          "back": "cloaks/cape/crimson/male-05-back.png",
+          "combined": "cloaks/cape/crimson/male-05.png"
+        },
+        "forest-green": {
+          "front": "cloaks/cape/forest-green/male-05-front.png",
+          "back": "cloaks/cape/forest-green/male-05-back.png",
+          "combined": "cloaks/cape/forest-green/male-05.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/cape/deep-purple/male-05-front.png",
+          "back": "cloaks/cape/deep-purple/male-05-back.png",
+          "combined": "cloaks/cape/deep-purple/male-05.png"
+        },
+        "charcoal": {
+          "front": "cloaks/cape/charcoal/male-05-front.png",
+          "back": "cloaks/cape/charcoal/male-05-back.png",
+          "combined": "cloaks/cape/charcoal/male-05.png"
+        },
+        "burgundy": {
+          "front": "cloaks/cape/burgundy/male-05-front.png",
+          "back": "cloaks/cape/burgundy/male-05-back.png",
+          "combined": "cloaks/cape/burgundy/male-05.png"
+        }
+      },
+      "hooded": {
+        "royal-blue": {
+          "front": "cloaks/hooded/royal-blue/male-05-front.png",
+          "back": "cloaks/hooded/royal-blue/male-05-back.png",
+          "combined": "cloaks/hooded/royal-blue/male-05.png"
+        },
+        "crimson": {
+          "front": "cloaks/hooded/crimson/male-05-front.png",
+          "back": "cloaks/hooded/crimson/male-05-back.png",
+          "combined": "cloaks/hooded/crimson/male-05.png"
+        },
+        "forest-green": {
+          "front": "cloaks/hooded/forest-green/male-05-front.png",
+          "back": "cloaks/hooded/forest-green/male-05-back.png",
+          "combined": "cloaks/hooded/forest-green/male-05.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/hooded/deep-purple/male-05-front.png",
+          "back": "cloaks/hooded/deep-purple/male-05-back.png",
+          "combined": "cloaks/hooded/deep-purple/male-05.png"
+        },
+        "charcoal": {
+          "front": "cloaks/hooded/charcoal/male-05-front.png",
+          "back": "cloaks/hooded/charcoal/male-05-back.png",
+          "combined": "cloaks/hooded/charcoal/male-05.png"
+        },
+        "burgundy": {
+          "front": "cloaks/hooded/burgundy/male-05-front.png",
+          "back": "cloaks/hooded/burgundy/male-05-back.png",
+          "combined": "cloaks/hooded/burgundy/male-05.png"
+        }
+      },
+      "helmet": "helmets/male-05.png",
+      "hair_hide": "masks/hair-hide/male-05.png",
+      "sabatons": "sabatons/male-05.png",
+      "cape_mask": "masks/cape/male-05.png",
+      "placement": {
+        "gender": "male",
+        "top": 6,
+        "cx": 430.0,
+        "width": 117.0,
+        "helmet_dxdy": [
+          -8,
+          -1
+        ],
+        "helmet_scale": 0.97,
+        "sab_shifts": [
+          [
+            9,
+            3
+          ],
+          [
+            5,
+            9
+          ]
+        ],
+        "hood_dxdy": [
+          -10,
+          0
+        ],
+        "helm_px": 11404,
+        "sab_px": 8719,
+        "hide_px": 7808
+      }
+    },
+    {
+      "id": "male-06",
+      "gender": "male",
+      "source_preset": "presets/male-06-deepbrown-black.png",
+      "body": "bodies/male-06.png",
+      "cape": {
+        "royal-blue": {
+          "front": "cloaks/cape/royal-blue/male-06-front.png",
+          "back": "cloaks/cape/royal-blue/male-06-back.png",
+          "combined": "cloaks/cape/royal-blue/male-06.png"
+        },
+        "crimson": {
+          "front": "cloaks/cape/crimson/male-06-front.png",
+          "back": "cloaks/cape/crimson/male-06-back.png",
+          "combined": "cloaks/cape/crimson/male-06.png"
+        },
+        "forest-green": {
+          "front": "cloaks/cape/forest-green/male-06-front.png",
+          "back": "cloaks/cape/forest-green/male-06-back.png",
+          "combined": "cloaks/cape/forest-green/male-06.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/cape/deep-purple/male-06-front.png",
+          "back": "cloaks/cape/deep-purple/male-06-back.png",
+          "combined": "cloaks/cape/deep-purple/male-06.png"
+        },
+        "charcoal": {
+          "front": "cloaks/cape/charcoal/male-06-front.png",
+          "back": "cloaks/cape/charcoal/male-06-back.png",
+          "combined": "cloaks/cape/charcoal/male-06.png"
+        },
+        "burgundy": {
+          "front": "cloaks/cape/burgundy/male-06-front.png",
+          "back": "cloaks/cape/burgundy/male-06-back.png",
+          "combined": "cloaks/cape/burgundy/male-06.png"
+        }
+      },
+      "hooded": {
+        "royal-blue": {
+          "front": "cloaks/hooded/royal-blue/male-06-front.png",
+          "back": "cloaks/hooded/royal-blue/male-06-back.png",
+          "combined": "cloaks/hooded/royal-blue/male-06.png"
+        },
+        "crimson": {
+          "front": "cloaks/hooded/crimson/male-06-front.png",
+          "back": "cloaks/hooded/crimson/male-06-back.png",
+          "combined": "cloaks/hooded/crimson/male-06.png"
+        },
+        "forest-green": {
+          "front": "cloaks/hooded/forest-green/male-06-front.png",
+          "back": "cloaks/hooded/forest-green/male-06-back.png",
+          "combined": "cloaks/hooded/forest-green/male-06.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/hooded/deep-purple/male-06-front.png",
+          "back": "cloaks/hooded/deep-purple/male-06-back.png",
+          "combined": "cloaks/hooded/deep-purple/male-06.png"
+        },
+        "charcoal": {
+          "front": "cloaks/hooded/charcoal/male-06-front.png",
+          "back": "cloaks/hooded/charcoal/male-06-back.png",
+          "combined": "cloaks/hooded/charcoal/male-06.png"
+        },
+        "burgundy": {
+          "front": "cloaks/hooded/burgundy/male-06-front.png",
+          "back": "cloaks/hooded/burgundy/male-06-back.png",
+          "combined": "cloaks/hooded/burgundy/male-06.png"
+        }
+      },
+      "helmet": "helmets/male-06.png",
+      "hair_hide": "masks/hair-hide/male-06.png",
+      "sabatons": "sabatons/male-06.png",
+      "cape_mask": "masks/cape/male-06.png",
+      "placement": {
+        "gender": "male",
+        "top": 10,
+        "cx": 430.5,
+        "width": 112.5,
+        "helmet_dxdy": [
+          -8,
+          3
+        ],
+        "helmet_scale": 0.97,
+        "sab_shifts": [
+          [
+            8,
+            5
+          ],
+          [
+            6,
+            10
+          ]
+        ],
+        "hood_dxdy": [
+          -10,
+          4
+        ],
+        "helm_px": 11404,
+        "sab_px": 8732,
+        "hide_px": 7040
+      }
+    },
+    {
+      "id": "male-07",
+      "gender": "male",
+      "source_preset": "presets/male-07-medium-black.png",
+      "body": "bodies/male-07.png",
+      "cape": {
+        "royal-blue": {
+          "front": "cloaks/cape/royal-blue/male-07-front.png",
+          "back": "cloaks/cape/royal-blue/male-07-back.png",
+          "combined": "cloaks/cape/royal-blue/male-07.png"
+        },
+        "crimson": {
+          "front": "cloaks/cape/crimson/male-07-front.png",
+          "back": "cloaks/cape/crimson/male-07-back.png",
+          "combined": "cloaks/cape/crimson/male-07.png"
+        },
+        "forest-green": {
+          "front": "cloaks/cape/forest-green/male-07-front.png",
+          "back": "cloaks/cape/forest-green/male-07-back.png",
+          "combined": "cloaks/cape/forest-green/male-07.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/cape/deep-purple/male-07-front.png",
+          "back": "cloaks/cape/deep-purple/male-07-back.png",
+          "combined": "cloaks/cape/deep-purple/male-07.png"
+        },
+        "charcoal": {
+          "front": "cloaks/cape/charcoal/male-07-front.png",
+          "back": "cloaks/cape/charcoal/male-07-back.png",
+          "combined": "cloaks/cape/charcoal/male-07.png"
+        },
+        "burgundy": {
+          "front": "cloaks/cape/burgundy/male-07-front.png",
+          "back": "cloaks/cape/burgundy/male-07-back.png",
+          "combined": "cloaks/cape/burgundy/male-07.png"
+        }
+      },
+      "hooded": {
+        "royal-blue": {
+          "front": "cloaks/hooded/royal-blue/male-07-front.png",
+          "back": "cloaks/hooded/royal-blue/male-07-back.png",
+          "combined": "cloaks/hooded/royal-blue/male-07.png"
+        },
+        "crimson": {
+          "front": "cloaks/hooded/crimson/male-07-front.png",
+          "back": "cloaks/hooded/crimson/male-07-back.png",
+          "combined": "cloaks/hooded/crimson/male-07.png"
+        },
+        "forest-green": {
+          "front": "cloaks/hooded/forest-green/male-07-front.png",
+          "back": "cloaks/hooded/forest-green/male-07-back.png",
+          "combined": "cloaks/hooded/forest-green/male-07.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/hooded/deep-purple/male-07-front.png",
+          "back": "cloaks/hooded/deep-purple/male-07-back.png",
+          "combined": "cloaks/hooded/deep-purple/male-07.png"
+        },
+        "charcoal": {
+          "front": "cloaks/hooded/charcoal/male-07-front.png",
+          "back": "cloaks/hooded/charcoal/male-07-back.png",
+          "combined": "cloaks/hooded/charcoal/male-07.png"
+        },
+        "burgundy": {
+          "front": "cloaks/hooded/burgundy/male-07-front.png",
+          "back": "cloaks/hooded/burgundy/male-07-back.png",
+          "combined": "cloaks/hooded/burgundy/male-07.png"
+        }
+      },
+      "helmet": "helmets/male-07.png",
+      "hair_hide": "masks/hair-hide/male-07.png",
+      "sabatons": "sabatons/male-07.png",
+      "cape_mask": "masks/cape/male-07.png",
+      "placement": {
+        "gender": "male",
+        "top": 9,
+        "cx": 432.0,
+        "width": 116.5,
+        "helmet_dxdy": [
+          -6,
+          2
+        ],
+        "helmet_scale": 0.97,
+        "sab_shifts": [
+          [
+            11,
+            4
+          ],
+          [
+            5,
+            10
+          ]
+        ],
+        "hood_dxdy": [
+          -8,
+          3
+        ],
+        "helm_px": 11404,
+        "sab_px": 8702,
+        "hide_px": 6346
+      }
+    },
+    {
+      "id": "female-01",
+      "gender": "female",
+      "source_preset": "presets/female-01-verylight-darkbrown.png",
+      "body": "bodies/female-01.png",
+      "cape": {
+        "royal-blue": {
+          "front": "cloaks/cape/royal-blue/female-01-front.png",
+          "back": "cloaks/cape/royal-blue/female-01-back.png",
+          "combined": "cloaks/cape/royal-blue/female-01.png"
+        },
+        "crimson": {
+          "front": "cloaks/cape/crimson/female-01-front.png",
+          "back": "cloaks/cape/crimson/female-01-back.png",
+          "combined": "cloaks/cape/crimson/female-01.png"
+        },
+        "forest-green": {
+          "front": "cloaks/cape/forest-green/female-01-front.png",
+          "back": "cloaks/cape/forest-green/female-01-back.png",
+          "combined": "cloaks/cape/forest-green/female-01.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/cape/deep-purple/female-01-front.png",
+          "back": "cloaks/cape/deep-purple/female-01-back.png",
+          "combined": "cloaks/cape/deep-purple/female-01.png"
+        },
+        "charcoal": {
+          "front": "cloaks/cape/charcoal/female-01-front.png",
+          "back": "cloaks/cape/charcoal/female-01-back.png",
+          "combined": "cloaks/cape/charcoal/female-01.png"
+        },
+        "burgundy": {
+          "front": "cloaks/cape/burgundy/female-01-front.png",
+          "back": "cloaks/cape/burgundy/female-01-back.png",
+          "combined": "cloaks/cape/burgundy/female-01.png"
+        }
+      },
+      "hooded": {
+        "royal-blue": {
+          "front": "cloaks/hooded/royal-blue/female-01-front.png",
+          "back": "cloaks/hooded/royal-blue/female-01-back.png",
+          "combined": "cloaks/hooded/royal-blue/female-01.png"
+        },
+        "crimson": {
+          "front": "cloaks/hooded/crimson/female-01-front.png",
+          "back": "cloaks/hooded/crimson/female-01-back.png",
+          "combined": "cloaks/hooded/crimson/female-01.png"
+        },
+        "forest-green": {
+          "front": "cloaks/hooded/forest-green/female-01-front.png",
+          "back": "cloaks/hooded/forest-green/female-01-back.png",
+          "combined": "cloaks/hooded/forest-green/female-01.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/hooded/deep-purple/female-01-front.png",
+          "back": "cloaks/hooded/deep-purple/female-01-back.png",
+          "combined": "cloaks/hooded/deep-purple/female-01.png"
+        },
+        "charcoal": {
+          "front": "cloaks/hooded/charcoal/female-01-front.png",
+          "back": "cloaks/hooded/charcoal/female-01-back.png",
+          "combined": "cloaks/hooded/charcoal/female-01.png"
+        },
+        "burgundy": {
+          "front": "cloaks/hooded/burgundy/female-01-front.png",
+          "back": "cloaks/hooded/burgundy/female-01-back.png",
+          "combined": "cloaks/hooded/burgundy/female-01.png"
+        }
+      },
+      "helmet": "helmets/female-01.png",
+      "hair_hide": "masks/hair-hide/female-01.png",
+      "sabatons": "sabatons/female-01.png",
+      "cape_mask": "masks/cape/female-01.png",
+      "placement": {
+        "gender": "female",
+        "top": 34,
+        "cx": 424.5,
+        "width": 134.0,
+        "helmet_dxdy": [
+          2,
+          -2
+        ],
+        "helmet_scale": 0.993,
+        "sab_shifts": [
+          [
+            -14,
+            9
+          ],
+          [
+            -5,
+            4
+          ]
+        ],
+        "hood_dxdy": [
+          2,
+          0
+        ],
+        "helm_px": 13682,
+        "sab_px": 10737,
+        "hide_px": 7055
+      }
+    },
+    {
+      "id": "female-02",
+      "gender": "female",
+      "source_preset": "presets/female-02-light-blonde.png",
+      "body": "bodies/female-02.png",
+      "cape": {
+        "royal-blue": {
+          "front": "cloaks/cape/royal-blue/female-02-front.png",
+          "back": "cloaks/cape/royal-blue/female-02-back.png",
+          "combined": "cloaks/cape/royal-blue/female-02.png"
+        },
+        "crimson": {
+          "front": "cloaks/cape/crimson/female-02-front.png",
+          "back": "cloaks/cape/crimson/female-02-back.png",
+          "combined": "cloaks/cape/crimson/female-02.png"
+        },
+        "forest-green": {
+          "front": "cloaks/cape/forest-green/female-02-front.png",
+          "back": "cloaks/cape/forest-green/female-02-back.png",
+          "combined": "cloaks/cape/forest-green/female-02.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/cape/deep-purple/female-02-front.png",
+          "back": "cloaks/cape/deep-purple/female-02-back.png",
+          "combined": "cloaks/cape/deep-purple/female-02.png"
+        },
+        "charcoal": {
+          "front": "cloaks/cape/charcoal/female-02-front.png",
+          "back": "cloaks/cape/charcoal/female-02-back.png",
+          "combined": "cloaks/cape/charcoal/female-02.png"
+        },
+        "burgundy": {
+          "front": "cloaks/cape/burgundy/female-02-front.png",
+          "back": "cloaks/cape/burgundy/female-02-back.png",
+          "combined": "cloaks/cape/burgundy/female-02.png"
+        }
+      },
+      "hooded": {
+        "royal-blue": {
+          "front": "cloaks/hooded/royal-blue/female-02-front.png",
+          "back": "cloaks/hooded/royal-blue/female-02-back.png",
+          "combined": "cloaks/hooded/royal-blue/female-02.png"
+        },
+        "crimson": {
+          "front": "cloaks/hooded/crimson/female-02-front.png",
+          "back": "cloaks/hooded/crimson/female-02-back.png",
+          "combined": "cloaks/hooded/crimson/female-02.png"
+        },
+        "forest-green": {
+          "front": "cloaks/hooded/forest-green/female-02-front.png",
+          "back": "cloaks/hooded/forest-green/female-02-back.png",
+          "combined": "cloaks/hooded/forest-green/female-02.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/hooded/deep-purple/female-02-front.png",
+          "back": "cloaks/hooded/deep-purple/female-02-back.png",
+          "combined": "cloaks/hooded/deep-purple/female-02.png"
+        },
+        "charcoal": {
+          "front": "cloaks/hooded/charcoal/female-02-front.png",
+          "back": "cloaks/hooded/charcoal/female-02-back.png",
+          "combined": "cloaks/hooded/charcoal/female-02.png"
+        },
+        "burgundy": {
+          "front": "cloaks/hooded/burgundy/female-02-front.png",
+          "back": "cloaks/hooded/burgundy/female-02-back.png",
+          "combined": "cloaks/hooded/burgundy/female-02.png"
+        }
+      },
+      "helmet": "helmets/female-02.png",
+      "hair_hide": "masks/hair-hide/female-02.png",
+      "sabatons": "sabatons/female-02.png",
+      "cape_mask": "masks/cape/female-02.png",
+      "placement": {
+        "gender": "female",
+        "top": 43,
+        "cx": 419.5,
+        "width": 135.0,
+        "helmet_dxdy": [
+          -2,
+          7
+        ],
+        "helmet_scale": 1.0,
+        "sab_shifts": [
+          [
+            -21,
+            10
+          ],
+          [
+            -17,
+            7
+          ]
+        ],
+        "hood_dxdy": [
+          -2,
+          9
+        ],
+        "helm_px": 13113,
+        "sab_px": 10737,
+        "hide_px": 4165
+      }
+    },
+    {
+      "id": "female-03",
+      "gender": "female",
+      "source_preset": "presets/female-03-medium-auburn.png",
+      "body": "bodies/female-03.png",
+      "cape": {
+        "royal-blue": {
+          "front": "cloaks/cape/royal-blue/female-03-front.png",
+          "back": "cloaks/cape/royal-blue/female-03-back.png",
+          "combined": "cloaks/cape/royal-blue/female-03.png"
+        },
+        "crimson": {
+          "front": "cloaks/cape/crimson/female-03-front.png",
+          "back": "cloaks/cape/crimson/female-03-back.png",
+          "combined": "cloaks/cape/crimson/female-03.png"
+        },
+        "forest-green": {
+          "front": "cloaks/cape/forest-green/female-03-front.png",
+          "back": "cloaks/cape/forest-green/female-03-back.png",
+          "combined": "cloaks/cape/forest-green/female-03.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/cape/deep-purple/female-03-front.png",
+          "back": "cloaks/cape/deep-purple/female-03-back.png",
+          "combined": "cloaks/cape/deep-purple/female-03.png"
+        },
+        "charcoal": {
+          "front": "cloaks/cape/charcoal/female-03-front.png",
+          "back": "cloaks/cape/charcoal/female-03-back.png",
+          "combined": "cloaks/cape/charcoal/female-03.png"
+        },
+        "burgundy": {
+          "front": "cloaks/cape/burgundy/female-03-front.png",
+          "back": "cloaks/cape/burgundy/female-03-back.png",
+          "combined": "cloaks/cape/burgundy/female-03.png"
+        }
+      },
+      "hooded": {
+        "royal-blue": {
+          "front": "cloaks/hooded/royal-blue/female-03-front.png",
+          "back": "cloaks/hooded/royal-blue/female-03-back.png",
+          "combined": "cloaks/hooded/royal-blue/female-03.png"
+        },
+        "crimson": {
+          "front": "cloaks/hooded/crimson/female-03-front.png",
+          "back": "cloaks/hooded/crimson/female-03-back.png",
+          "combined": "cloaks/hooded/crimson/female-03.png"
+        },
+        "forest-green": {
+          "front": "cloaks/hooded/forest-green/female-03-front.png",
+          "back": "cloaks/hooded/forest-green/female-03-back.png",
+          "combined": "cloaks/hooded/forest-green/female-03.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/hooded/deep-purple/female-03-front.png",
+          "back": "cloaks/hooded/deep-purple/female-03-back.png",
+          "combined": "cloaks/hooded/deep-purple/female-03.png"
+        },
+        "charcoal": {
+          "front": "cloaks/hooded/charcoal/female-03-front.png",
+          "back": "cloaks/hooded/charcoal/female-03-back.png",
+          "combined": "cloaks/hooded/charcoal/female-03.png"
+        },
+        "burgundy": {
+          "front": "cloaks/hooded/burgundy/female-03-front.png",
+          "back": "cloaks/hooded/burgundy/female-03-back.png",
+          "combined": "cloaks/hooded/burgundy/female-03.png"
+        }
+      },
+      "helmet": "helmets/female-03.png",
+      "hair_hide": "masks/hair-hide/female-03.png",
+      "sabatons": "sabatons/female-03.png",
+      "cape_mask": "masks/cape/female-03.png",
+      "placement": {
+        "gender": "female",
+        "top": 39,
+        "cx": 428.5,
+        "width": 135.0,
+        "helmet_dxdy": [
+          6,
+          3
+        ],
+        "helmet_scale": 1.0,
+        "sab_shifts": [
+          [
+            -9,
+            9
+          ],
+          [
+            -6,
+            6
+          ]
+        ],
+        "hood_dxdy": [
+          6,
+          5
+        ],
+        "helm_px": 13113,
+        "sab_px": 10737,
+        "hide_px": 6246
+      }
+    },
+    {
+      "id": "female-04",
+      "gender": "female",
+      "source_preset": "presets/female-04-olive-black.png",
+      "body": "bodies/female-04.png",
+      "cape": {
+        "royal-blue": {
+          "front": "cloaks/cape/royal-blue/female-04-front.png",
+          "back": "cloaks/cape/royal-blue/female-04-back.png",
+          "combined": "cloaks/cape/royal-blue/female-04.png"
+        },
+        "crimson": {
+          "front": "cloaks/cape/crimson/female-04-front.png",
+          "back": "cloaks/cape/crimson/female-04-back.png",
+          "combined": "cloaks/cape/crimson/female-04.png"
+        },
+        "forest-green": {
+          "front": "cloaks/cape/forest-green/female-04-front.png",
+          "back": "cloaks/cape/forest-green/female-04-back.png",
+          "combined": "cloaks/cape/forest-green/female-04.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/cape/deep-purple/female-04-front.png",
+          "back": "cloaks/cape/deep-purple/female-04-back.png",
+          "combined": "cloaks/cape/deep-purple/female-04.png"
+        },
+        "charcoal": {
+          "front": "cloaks/cape/charcoal/female-04-front.png",
+          "back": "cloaks/cape/charcoal/female-04-back.png",
+          "combined": "cloaks/cape/charcoal/female-04.png"
+        },
+        "burgundy": {
+          "front": "cloaks/cape/burgundy/female-04-front.png",
+          "back": "cloaks/cape/burgundy/female-04-back.png",
+          "combined": "cloaks/cape/burgundy/female-04.png"
+        }
+      },
+      "hooded": {
+        "royal-blue": {
+          "front": "cloaks/hooded/royal-blue/female-04-front.png",
+          "back": "cloaks/hooded/royal-blue/female-04-back.png",
+          "combined": "cloaks/hooded/royal-blue/female-04.png"
+        },
+        "crimson": {
+          "front": "cloaks/hooded/crimson/female-04-front.png",
+          "back": "cloaks/hooded/crimson/female-04-back.png",
+          "combined": "cloaks/hooded/crimson/female-04.png"
+        },
+        "forest-green": {
+          "front": "cloaks/hooded/forest-green/female-04-front.png",
+          "back": "cloaks/hooded/forest-green/female-04-back.png",
+          "combined": "cloaks/hooded/forest-green/female-04.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/hooded/deep-purple/female-04-front.png",
+          "back": "cloaks/hooded/deep-purple/female-04-back.png",
+          "combined": "cloaks/hooded/deep-purple/female-04.png"
+        },
+        "charcoal": {
+          "front": "cloaks/hooded/charcoal/female-04-front.png",
+          "back": "cloaks/hooded/charcoal/female-04-back.png",
+          "combined": "cloaks/hooded/charcoal/female-04.png"
+        },
+        "burgundy": {
+          "front": "cloaks/hooded/burgundy/female-04-front.png",
+          "back": "cloaks/hooded/burgundy/female-04-back.png",
+          "combined": "cloaks/hooded/burgundy/female-04.png"
+        }
+      },
+      "helmet": "helmets/female-04.png",
+      "hair_hide": "masks/hair-hide/female-04.png",
+      "sabatons": "sabatons/female-04.png",
+      "cape_mask": "masks/cape/female-04.png",
+      "placement": {
+        "gender": "female",
+        "top": 40,
+        "cx": 427.0,
+        "width": 133.0,
+        "helmet_dxdy": [
+          5,
+          4
+        ],
+        "helmet_scale": 0.985,
+        "sab_shifts": [
+          [
+            -11,
+            9
+          ],
+          [
+            -8,
+            6
+          ]
+        ],
+        "hood_dxdy": [
+          5,
+          6
+        ],
+        "helm_px": 13468,
+        "sab_px": 10737,
+        "hide_px": 2649
+      }
+    },
+    {
+      "id": "female-05",
+      "gender": "female",
+      "source_preset": "presets/female-05-brown-black.png",
+      "body": "bodies/female-05.png",
+      "cape": {
+        "royal-blue": {
+          "front": "cloaks/cape/royal-blue/female-05-front.png",
+          "back": "cloaks/cape/royal-blue/female-05-back.png",
+          "combined": "cloaks/cape/royal-blue/female-05.png"
+        },
+        "crimson": {
+          "front": "cloaks/cape/crimson/female-05-front.png",
+          "back": "cloaks/cape/crimson/female-05-back.png",
+          "combined": "cloaks/cape/crimson/female-05.png"
+        },
+        "forest-green": {
+          "front": "cloaks/cape/forest-green/female-05-front.png",
+          "back": "cloaks/cape/forest-green/female-05-back.png",
+          "combined": "cloaks/cape/forest-green/female-05.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/cape/deep-purple/female-05-front.png",
+          "back": "cloaks/cape/deep-purple/female-05-back.png",
+          "combined": "cloaks/cape/deep-purple/female-05.png"
+        },
+        "charcoal": {
+          "front": "cloaks/cape/charcoal/female-05-front.png",
+          "back": "cloaks/cape/charcoal/female-05-back.png",
+          "combined": "cloaks/cape/charcoal/female-05.png"
+        },
+        "burgundy": {
+          "front": "cloaks/cape/burgundy/female-05-front.png",
+          "back": "cloaks/cape/burgundy/female-05-back.png",
+          "combined": "cloaks/cape/burgundy/female-05.png"
+        }
+      },
+      "hooded": {
+        "royal-blue": {
+          "front": "cloaks/hooded/royal-blue/female-05-front.png",
+          "back": "cloaks/hooded/royal-blue/female-05-back.png",
+          "combined": "cloaks/hooded/royal-blue/female-05.png"
+        },
+        "crimson": {
+          "front": "cloaks/hooded/crimson/female-05-front.png",
+          "back": "cloaks/hooded/crimson/female-05-back.png",
+          "combined": "cloaks/hooded/crimson/female-05.png"
+        },
+        "forest-green": {
+          "front": "cloaks/hooded/forest-green/female-05-front.png",
+          "back": "cloaks/hooded/forest-green/female-05-back.png",
+          "combined": "cloaks/hooded/forest-green/female-05.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/hooded/deep-purple/female-05-front.png",
+          "back": "cloaks/hooded/deep-purple/female-05-back.png",
+          "combined": "cloaks/hooded/deep-purple/female-05.png"
+        },
+        "charcoal": {
+          "front": "cloaks/hooded/charcoal/female-05-front.png",
+          "back": "cloaks/hooded/charcoal/female-05-back.png",
+          "combined": "cloaks/hooded/charcoal/female-05.png"
+        },
+        "burgundy": {
+          "front": "cloaks/hooded/burgundy/female-05-front.png",
+          "back": "cloaks/hooded/burgundy/female-05-back.png",
+          "combined": "cloaks/hooded/burgundy/female-05.png"
+        }
+      },
+      "helmet": "helmets/female-05.png",
+      "hair_hide": "masks/hair-hide/female-05.png",
+      "sabatons": "sabatons/female-05.png",
+      "cape_mask": "masks/cape/female-05.png",
+      "placement": {
+        "gender": "female",
+        "top": 43,
+        "cx": 427.2,
+        "width": 133.0,
+        "helmet_dxdy": [
+          5,
+          7
+        ],
+        "helmet_scale": 0.985,
+        "sab_shifts": [
+          [
+            -13,
+            9
+          ],
+          [
+            -12,
+            8
+          ]
+        ],
+        "hood_dxdy": [
+          5,
+          9
+        ],
+        "helm_px": 13468,
+        "sab_px": 10737,
+        "hide_px": 4115
+      }
+    },
+    {
+      "id": "female-06",
+      "gender": "female",
+      "source_preset": "presets/female-06-deepbrown-chestnut.png",
+      "body": "bodies/female-06.png",
+      "cape": {
+        "royal-blue": {
+          "front": "cloaks/cape/royal-blue/female-06-front.png",
+          "back": "cloaks/cape/royal-blue/female-06-back.png",
+          "combined": "cloaks/cape/royal-blue/female-06.png"
+        },
+        "crimson": {
+          "front": "cloaks/cape/crimson/female-06-front.png",
+          "back": "cloaks/cape/crimson/female-06-back.png",
+          "combined": "cloaks/cape/crimson/female-06.png"
+        },
+        "forest-green": {
+          "front": "cloaks/cape/forest-green/female-06-front.png",
+          "back": "cloaks/cape/forest-green/female-06-back.png",
+          "combined": "cloaks/cape/forest-green/female-06.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/cape/deep-purple/female-06-front.png",
+          "back": "cloaks/cape/deep-purple/female-06-back.png",
+          "combined": "cloaks/cape/deep-purple/female-06.png"
+        },
+        "charcoal": {
+          "front": "cloaks/cape/charcoal/female-06-front.png",
+          "back": "cloaks/cape/charcoal/female-06-back.png",
+          "combined": "cloaks/cape/charcoal/female-06.png"
+        },
+        "burgundy": {
+          "front": "cloaks/cape/burgundy/female-06-front.png",
+          "back": "cloaks/cape/burgundy/female-06-back.png",
+          "combined": "cloaks/cape/burgundy/female-06.png"
+        }
+      },
+      "hooded": {
+        "royal-blue": {
+          "front": "cloaks/hooded/royal-blue/female-06-front.png",
+          "back": "cloaks/hooded/royal-blue/female-06-back.png",
+          "combined": "cloaks/hooded/royal-blue/female-06.png"
+        },
+        "crimson": {
+          "front": "cloaks/hooded/crimson/female-06-front.png",
+          "back": "cloaks/hooded/crimson/female-06-back.png",
+          "combined": "cloaks/hooded/crimson/female-06.png"
+        },
+        "forest-green": {
+          "front": "cloaks/hooded/forest-green/female-06-front.png",
+          "back": "cloaks/hooded/forest-green/female-06-back.png",
+          "combined": "cloaks/hooded/forest-green/female-06.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/hooded/deep-purple/female-06-front.png",
+          "back": "cloaks/hooded/deep-purple/female-06-back.png",
+          "combined": "cloaks/hooded/deep-purple/female-06.png"
+        },
+        "charcoal": {
+          "front": "cloaks/hooded/charcoal/female-06-front.png",
+          "back": "cloaks/hooded/charcoal/female-06-back.png",
+          "combined": "cloaks/hooded/charcoal/female-06.png"
+        },
+        "burgundy": {
+          "front": "cloaks/hooded/burgundy/female-06-front.png",
+          "back": "cloaks/hooded/burgundy/female-06-back.png",
+          "combined": "cloaks/hooded/burgundy/female-06.png"
+        }
+      },
+      "helmet": "helmets/female-06.png",
+      "hair_hide": "masks/hair-hide/female-06.png",
+      "sabatons": "sabatons/female-06.png",
+      "cape_mask": "masks/cape/female-06.png",
+      "placement": {
+        "gender": "female",
+        "top": 37,
+        "cx": 427.0,
+        "width": 134.0,
+        "helmet_dxdy": [
+          5,
+          1
+        ],
+        "helmet_scale": 0.993,
+        "sab_shifts": [
+          [
+            -10,
+            7
+          ],
+          [
+            -5,
+            5
+          ]
+        ],
+        "hood_dxdy": [
+          5,
+          3
+        ],
+        "helm_px": 13682,
+        "sab_px": 10737,
+        "hide_px": 7862
+      }
+    },
+    {
+      "id": "female-07",
+      "gender": "female",
+      "source_preset": "presets/female-07-light-chestnut.png",
+      "body": "bodies/female-07.png",
+      "cape": {
+        "royal-blue": {
+          "front": "cloaks/cape/royal-blue/female-07-front.png",
+          "back": "cloaks/cape/royal-blue/female-07-back.png",
+          "combined": "cloaks/cape/royal-blue/female-07.png"
+        },
+        "crimson": {
+          "front": "cloaks/cape/crimson/female-07-front.png",
+          "back": "cloaks/cape/crimson/female-07-back.png",
+          "combined": "cloaks/cape/crimson/female-07.png"
+        },
+        "forest-green": {
+          "front": "cloaks/cape/forest-green/female-07-front.png",
+          "back": "cloaks/cape/forest-green/female-07-back.png",
+          "combined": "cloaks/cape/forest-green/female-07.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/cape/deep-purple/female-07-front.png",
+          "back": "cloaks/cape/deep-purple/female-07-back.png",
+          "combined": "cloaks/cape/deep-purple/female-07.png"
+        },
+        "charcoal": {
+          "front": "cloaks/cape/charcoal/female-07-front.png",
+          "back": "cloaks/cape/charcoal/female-07-back.png",
+          "combined": "cloaks/cape/charcoal/female-07.png"
+        },
+        "burgundy": {
+          "front": "cloaks/cape/burgundy/female-07-front.png",
+          "back": "cloaks/cape/burgundy/female-07-back.png",
+          "combined": "cloaks/cape/burgundy/female-07.png"
+        }
+      },
+      "hooded": {
+        "royal-blue": {
+          "front": "cloaks/hooded/royal-blue/female-07-front.png",
+          "back": "cloaks/hooded/royal-blue/female-07-back.png",
+          "combined": "cloaks/hooded/royal-blue/female-07.png"
+        },
+        "crimson": {
+          "front": "cloaks/hooded/crimson/female-07-front.png",
+          "back": "cloaks/hooded/crimson/female-07-back.png",
+          "combined": "cloaks/hooded/crimson/female-07.png"
+        },
+        "forest-green": {
+          "front": "cloaks/hooded/forest-green/female-07-front.png",
+          "back": "cloaks/hooded/forest-green/female-07-back.png",
+          "combined": "cloaks/hooded/forest-green/female-07.png"
+        },
+        "deep-purple": {
+          "front": "cloaks/hooded/deep-purple/female-07-front.png",
+          "back": "cloaks/hooded/deep-purple/female-07-back.png",
+          "combined": "cloaks/hooded/deep-purple/female-07.png"
+        },
+        "charcoal": {
+          "front": "cloaks/hooded/charcoal/female-07-front.png",
+          "back": "cloaks/hooded/charcoal/female-07-back.png",
+          "combined": "cloaks/hooded/charcoal/female-07.png"
+        },
+        "burgundy": {
+          "front": "cloaks/hooded/burgundy/female-07-front.png",
+          "back": "cloaks/hooded/burgundy/female-07-back.png",
+          "combined": "cloaks/hooded/burgundy/female-07.png"
+        }
+      },
+      "helmet": "helmets/female-07.png",
+      "hair_hide": "masks/hair-hide/female-07.png",
+      "sabatons": "sabatons/female-07.png",
+      "cape_mask": "masks/cape/female-07.png",
+      "placement": {
+        "gender": "female",
+        "top": 36,
+        "cx": 422.0,
+        "width": 138.0,
+        "helmet_dxdy": [
+          0,
+          0
+        ],
+        "helmet_scale": 1.022,
+        "sab_shifts": [
+          [
+            -16,
+            9
+          ],
+          [
+            -6,
+            4
+          ]
+        ],
+        "hood_dxdy": [
+          0,
+          2
+        ],
+        "helm_px": 14570,
+        "sab_px": 10737,
+        "hide_px": 7372
+      }
+    }
+  ],
+  "registration_notes": [],
+  "sources": {
+    "helmet_male": "mockups-v2/step-5-visor-helmet.png",
+    "helmet_female": "mockups-v2/helmet-female.png",
+    "sabatons_male": "mockups-v2/step-6-visor-sabatons.png",
+    "sabatons_female": "mockups-v2/helmet-female.png",
+    "hooded_male": "mockups-v2/cloak-recolors/male-02-hooded-royal-blue.png",
+    "hooded_female": "layers/_build/female-07-hooded-royal-blue.png"
+  },
+  "composite_check": "layers/composite-check.png"
+}

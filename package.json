@@ -1,0 +1,10 @@
+{
+  "name": "armor-of-truth",
+  "private": true,
+  "description": "Armor of Truth — a youth apologetics study game for Apostolic Apologetics: Youth Study Guide",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "python3 -m http.server 8741",
+    "index-content": "node scripts/build-content-index.js"
+  }
+}

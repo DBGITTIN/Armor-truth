@@ -1,0 +1,148 @@
+{
+  "version": "1.0",
+  "style": "style-A-v2",
+  "art": "bright ink and watercolor, hand-drawn",
+  "costume_notes": "Locked costume: bright royal-blue cloak, riveted steel plate, blue heater shield with orange-red Latin cross. Female wears a wide, closed, ankle-length skirt of armor plates. Male wears a short brown gambeson, dark hose, and tall brown boots. Pose, framing, and white ground are consistent across the set.",
+  "skin_tones": [
+    "verylight",
+    "light",
+    "medium",
+    "olive",
+    "brown",
+    "deepbrown"
+  ],
+  "hair_colors": [
+    "black",
+    "darkbrown",
+    "auburn",
+    "blonde",
+    "chestnut"
+  ],
+  "presets": [
+    {
+      "id": "male-01",
+      "file": "male-01-verylight-red.png",
+      "gender": "male",
+      "skin": "verylight",
+      "hair": "auburn",
+      "source": "reused-variant",
+      "source_file": "variants/male-verylight-red.png"
+    },
+    {
+      "id": "male-02",
+      "file": "male-02-light-chestnut.png",
+      "gender": "male",
+      "skin": "light",
+      "hair": "chestnut",
+      "source": "generated"
+    },
+    {
+      "id": "male-03",
+      "file": "male-03-medium-blonde.png",
+      "gender": "male",
+      "skin": "medium",
+      "hair": "blonde",
+      "source": "generated"
+    },
+    {
+      "id": "male-04",
+      "file": "male-04-olive-darkbrown.png",
+      "gender": "male",
+      "skin": "olive",
+      "hair": "darkbrown",
+      "source": "reroll"
+    },
+    {
+      "id": "male-05",
+      "file": "male-05-brown-darkbrown.png",
+      "gender": "male",
+      "skin": "brown",
+      "hair": "darkbrown",
+      "source": "generated"
+    },
+    {
+      "id": "male-06",
+      "file": "male-06-deepbrown-black.png",
+      "gender": "male",
+      "skin": "deepbrown",
+      "hair": "black",
+      "source": "reused-variant",
+      "source_file": "variants/male-deepbrown-black.png"
+    },
+    {
+      "id": "male-07",
+      "file": "male-07-medium-black.png",
+      "gender": "male",
+      "skin": "medium",
+      "hair": "black",
+      "source": "generated"
+    },
+    {
+      "id": "female-01",
+      "file": "female-01-verylight-darkbrown.png",
+      "gender": "female",
+      "skin": "verylight",
+      "hair": "darkbrown",
+      "source": "generated"
+    },
+    {
+      "id": "female-02",
+      "file": "female-02-light-blonde.png",
+      "gender": "female",
+      "skin": "light",
+      "hair": "blonde",
+      "source": "reused-variant",
+      "source_file": "variants/female-light-blonde.png"
+    },
+    {
+      "id": "female-03",
+      "file": "female-03-medium-auburn.png",
+      "gender": "female",
+      "skin": "medium",
+      "hair": "auburn",
+      "source": "reroll"
+    },
+    {
+      "id": "female-04",
+      "file": "female-04-olive-black.png",
+      "gender": "female",
+      "skin": "olive",
+      "hair": "black",
+      "source": "generated"
+    },
+    {
+      "id": "female-05",
+      "file": "female-05-brown-black.png",
+      "gender": "female",
+      "skin": "brown",
+      "hair": "black",
+      "source": "reused-variant",
+      "source_file": "variants/female-brown-black.png"
+    },
+    {
+      "id": "female-06",
+      "file": "female-06-deepbrown-chestnut.png",
+      "gender": "female",
+      "skin": "deepbrown",
+      "hair": "chestnut",
+      "source": "generated-plus-skin-darken",
+      "notes": "After generation, face and neck were darkened slightly (multiply 0.78 on a feathered skin mask) so the complexion clearly reads as deep brown next to female-05. Hair, armor, and cape were not changed."
+    },
+    {
+      "id": "female-07",
+      "file": "female-07-light-chestnut.png",
+      "gender": "female",
+      "skin": "light",
+      "hair": "chestnut",
+      "source": "generated"
+    }
+  ],
+  "notes": [
+    "Four looks were reused from the approved variant set: male-01, male-06, female-02, female-05.",
+    "male-04 (olive) and female-03 (medium + auburn) are rerolls of earlier misses.",
+    "female-06 received a modest face/neck skin darken after generation so deep brown is distinct from brown.",
+    "New paintings already had cape and cross saturation matching or slightly exceeding style-A-v2, so no global saturation pass was applied.",
+    "female-01 (very light) and female-02 (light) are both fair; female-01 is cooler/porcelain and female-02 is warmer peach.",
+    "male-03 (medium, blonde) and male-07 (medium, black) share the medium skin band; male-04 olive is a more golden-olive tan."
+  ]
+}

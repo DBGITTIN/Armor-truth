@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "libraryName": "example-only-do-not-ship-as-library-json",
+  "entries": [
+    {
+      "id": "verse-eph-6-14",
+      "libraryId": "EXAMPLE-ONLY",
+      "verified": false,
+      "text": "PENDING_LIBRARY",
+      "answers": [],
+      "note": "Replace text with the KJV line, using ____ for each blank, and set verified true. Do not commit book prose into the game source."
+    }
+  ],
+  "parts": [
+    {
+      "id": "part-12",
+      "title": "Replace with the book's Part 12 title",
+      "provisional": false,
+      "titleSource": "Example overlay. A real library entry should use the book's title.",
+      "verified": false,
+      "libraryId": "EXAMPLE-PART-12"
+    }
+  ]
+}
